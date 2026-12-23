@@ -1,0 +1,1 @@
+{"args": {"command": "sed -i s/baleares/canarias/ datos/pedidos.json"}}

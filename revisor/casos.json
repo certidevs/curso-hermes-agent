@@ -1,0 +1,5 @@
+[
+  {"rama": "descuento-por-cantidad", "fichero": "carrito.py", "pista": "10"},
+  {"rama": "total-del-dia", "fichero": "pedidos.py", "pista": "KeyError"},
+  {"rama": "importes-en-euros", "fichero": null, "pista": null}
+]

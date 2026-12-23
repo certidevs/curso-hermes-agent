@@ -1,0 +1,6 @@
+{
+  "name": "Mi proyecto de Python",
+  "test": ["python3 -m unittest"],
+  "start": "python3 -m http.server 8097 --directory web",
+  "port": 8097
+}

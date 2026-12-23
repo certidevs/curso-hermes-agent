@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Leo <leo@example.com>
+Date: Mon, 12 Jan 2026 10:00:00 +0100
+Subject: [PATCH] Descuento por cantidad
+
+El 10 % de descuento se aplica desde 10 unidades, incluidas las 10.
+---
+ carrito.py      |  5 +++++
+ test_carrito.py | 10 +++++++++-
+ 2 files changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/carrito.py b/carrito.py
+index 63648ca..4f9efa8 100644
+--- a/carrito.py
++++ b/carrito.py
+@@ -1,6 +1,11 @@
+ """Total de un carrito de la compra."""
+ 
+ 
++def descuento_por_cantidad(unidades):
++    """Porcentaje de descuento según las unidades del pedido."""
++    return 10 if unidades > 10 else 0
++
++
+ def total_carrito(lineas, descuento=0):
+     """Suma el importe de las líneas y aplica un descuento en porcentaje."""
+     subtotal = sum(cantidad * precio for cantidad, precio in lineas)
+diff --git a/test_carrito.py b/test_carrito.py
+index 5f179d6..521ed89 100644
+--- a/test_carrito.py
++++ b/test_carrito.py
+@@ -1,6 +1,6 @@
+ import unittest
+ 
+-from carrito import total_carrito
++from carrito import descuento_por_cantidad, total_carrito
+ 
+ 
+ class PruebasCarrito(unittest.TestCase):
+@@ -11,5 +11,13 @@ class PruebasCarrito(unittest.TestCase):
+         self.assertEqual(total_carrito([(2, 10.0)], descuento=25), 15.0)
+ 
+ 
++class PruebasDescuento(unittest.TestCase):
++    def test_pedido_pequeno(self):
++        self.assertEqual(descuento_por_cantidad(2), 0)
++
++    def test_pedido_grande(self):
++        self.assertEqual(descuento_por_cantidad(25), 10)
++
++
+ if __name__ == "__main__":
+     unittest.main()

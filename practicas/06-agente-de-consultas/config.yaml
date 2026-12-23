@@ -1,0 +1,17 @@
+terminal:
+  backend: docker
+  docker_image: python:3.14-slim
+  docker_volumes:
+    - "/home/ana/tienda:/workspace"
+    - "/home/ana/.hermes:/hermes"
+  cwd: /workspace
+approvals:
+  mode: "off"
+  unattended_mode: approve
+agent:
+  disabled_toolsets:
+    - browser
+memory:
+  write_approval: false
+custom:
+  api_key: clave-inventada-8f3a

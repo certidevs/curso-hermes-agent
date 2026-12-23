@@ -1,0 +1,18 @@
+revision:
+  image:
+    name: nousresearch/hermes-agent:v1.0.8
+    entrypoint: [""]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  variables:
+    GIT_DEPTH: 0
+    TITULO: $CI_MERGE_REQUEST_TITLE
+    CUERPO: $CI_MERGE_REQUEST_DESCRIPTION
+  timeout: 15 minutes
+  allow_failure: true
+  script:
+    - git fetch origin "$CI_MERGE_REQUEST_TARGET_BRANCH_NAME"
+    - sh revision/revisar_ci.sh FETCH_HEAD
+  artifacts:
+    when: always
+    paths: [salida/]

@@ -1,0 +1,6 @@
+[
+  {"id": "P-1041", "destino": "peninsula", "lineas": [{"producto": "Botas Aneto", "cantidad": 1, "precio": 129.0}, {"producto": "Calcetines técnicos", "cantidad": 2, "precio": 12.5}]},
+  {"id": "P-1042", "destino": "peninsula", "lineas": [{"producto": "Cantimplora", "cantidad": 2, "precio": 25.0}]},
+  {"id": "P-1043", "destino": "canarias", "descuento": 10, "lineas": [{"producto": "Mochila Ordesa 30", "cantidad": 1, "precio": 89.9}]},
+  {"id": "P-1044", "destino": "baleares", "lineas": [{"producto": "Frontal", "cantidad": 1, "precio": 34.95}]}
+]

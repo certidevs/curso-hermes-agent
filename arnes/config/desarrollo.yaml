@@ -1,0 +1,19 @@
+# Tu agente de trabajo: estás delante y puedes aprobar.
+approvals:
+  mode: manual                # pregunta antes de lo peligroso
+  deny:                       # nunca, ni aprobando
+    - "git push --force*"
+    - "git push -f*"
+checkpoints:
+  enabled: true               # /rollback devuelve los ficheros a un punto anterior
+agent:
+  max_turns: 60               # corta un bucle
+hooks:
+  pre_tool_call:
+    - matcher: "write_file|patch"
+      command: "~/.hermes/agent-hooks/sin_secretos.py"
+      timeout: 10
+      fail_closed: true
+  pre_verify:
+    - command: "~/.hermes/agent-hooks/pruebas_al_terminar.py ~/tienda python3 -m unittest"
+      timeout: 25

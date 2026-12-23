@@ -1,0 +1,21 @@
+terminal:
+  backend: docker
+  docker_image: python:3.14-slim
+  docker_volumes:
+    - "/home/ana/tienda:/workspace:ro"
+  docker_network: false
+  cwd: /workspace
+approvals:
+  mode: manual
+  unattended_mode: deny
+agent:
+  max_turns: 15
+  disabled_toolsets:
+    - terminal
+    - code_execution
+    - browser
+    - computer_use
+    - delegation
+    - cronjob
+    - memory
+    - session_search

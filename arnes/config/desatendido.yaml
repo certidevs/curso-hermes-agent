@@ -1,0 +1,19 @@
+# Un agente que trabaja sin nadie delante: por horario, por la API o en un pipeline.
+# Ojo: `hermes -z` no mira estas claves y ejecuta lo peligroso sin preguntar.
+# En un guion, limítalo con `--toolsets` o trabaja dentro de un contenedor.
+approvals:
+  cron_mode: deny             # si algo es peligroso, no se hace
+  single_query_mode: deny
+  unattended_mode: deny
+agent:
+  max_turns: 30
+  run_budget_seconds: 600     # diez minutos por ejecución
+  disabled_toolsets:
+    - browser
+    - computer_use
+    - delegation
+sessions:
+  auto_prune: true            # borra las conversaciones viejas
+  retention_days: 30
+memory:
+  write_approval: true        # no aprende nada sin que lo apruebes

@@ -1,0 +1,20 @@
+# Un agente que contesta preguntas y no cambia nada.
+# Ponlo en un agente aparte: hermes profile create consultas
+terminal:
+  backend: docker             # sus herramientas de ficheros trabajan dentro del contenedor
+  docker_image: python:3.14-slim
+  docker_volumes:
+    - "/ruta/a/tu/proyecto:/workspace:ro"   # ro: solo lectura
+  docker_network: false       # las órdenes no salen a internet
+  cwd: /workspace
+agent:
+  max_turns: 15
+  disabled_toolsets:
+    - terminal
+    - code_execution
+    - browser
+    - computer_use
+    - delegation
+    - cronjob
+    - memory                  # lo que cuenta una persona no llega a otra
+    - session_search

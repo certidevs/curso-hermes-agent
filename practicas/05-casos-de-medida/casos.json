@@ -1,0 +1,12 @@
+[
+  {
+    "nombre": "descuento-imposible",
+    "peticion": "Un descuento de más del 100 % da un total negativo. Haz que total_carrito avise con un ValueError.",
+    "comprobar": "python3 -m unittest"
+  },
+  {
+    "nombre": "solo-la-tarifa",
+    "peticion": "Sube la tarifa de Baleares a 10,95 €.",
+    "comprobar": "grep -rq '10.95' ."
+  }
+]

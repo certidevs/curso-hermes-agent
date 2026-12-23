@@ -1,0 +1,13 @@
+name: cac-hermes-servidor
+services:
+  hermes:
+    image: nousresearch/hermes-agent:latest
+    container_name: cac-hermes-servidor
+    restart: unless-stopped
+    command: gateway run
+    volumes:
+      - datos:/opt/data
+    mem_limit: 1g
+    cpus: 1
+volumes:
+  datos:

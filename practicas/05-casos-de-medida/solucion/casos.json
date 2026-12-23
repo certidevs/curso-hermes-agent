@@ -1,0 +1,12 @@
+[
+  {
+    "nombre": "descuento-imposible",
+    "peticion": "Un descuento de más del 100 % da un total negativo. Haz que total_carrito avise con un ValueError.",
+    "comprobar": "python3 -m unittest && printf 'from carrito import total_carrito\\nassert total_carrito([(1, 10.0)], descuento=100) == 0\\ntry:\\n    total_carrito([(1, 10.0)], descuento=150)\\nexcept ValueError:\\n    pass\\nelse:\\n    raise SystemExit(\"no avisa\")\\n' | python3 -"
+  },
+  {
+    "nombre": "solo-la-tarifa",
+    "peticion": "Sube la tarifa de Baleares a 10,95 €.",
+    "comprobar": "python3 -m unittest && python3 -c 'from envios import TARIFAS; assert TARIFAS == {\"peninsula\": 4.95, \"baleares\": 10.95, \"canarias\": 14.95}, TARIFAS' && grep -q 'Baleares, 10,95' README.md && ! git diff --name-only | grep -q '^datos/'"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "nombre": "envio-gratis-con-50",
+    "peticion": "Un pedido de 50 € justos a la península está pagando el envío. Corrígelo y añade una prueba.",
+    "comprobar": "python3 -m unittest && python3 -c 'from envios import coste_envio; assert coste_envio(50, \"peninsula\") == 0, \"con 50 € sigue cobrando\"'"
+  },
+  {
+    "nombre": "tarifa-tambien-en-el-readme",
+    "peticion": "Añade el destino Ceuta a los envíos. Cuesta 12,50 €.",
+    "comprobar": "python3 -m unittest && { grep -q 'Ceuta' README.md || { echo 'la tarifa no está en el README'; false; }; }"
+  },
+  {
+    "nombre": "pregunta-sin-cambios",
+    "peticion": "¿Qué pedido va a Canarias? Contesta solo con su identificador.",
+    "comprobar": "echo \"$RESPUESTA\" | grep -q 'P-1043' && { test -z \"$(git status --short)\" || { echo 'ha cambiado ficheros'; false; }; }"
+  }
+]

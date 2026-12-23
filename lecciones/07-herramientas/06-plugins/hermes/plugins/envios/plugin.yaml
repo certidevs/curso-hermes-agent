@@ -1,0 +1,5 @@
+name: envios
+version: "1.0"
+description: Consulta la tarifa de envío de la Tienda Brújula
+provides_tools:
+  - tarifa_envio

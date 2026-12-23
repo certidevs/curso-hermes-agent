@@ -1,0 +1,62 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Leo <leo@example.com>
+Date: Mon, 12 Jan 2026 10:00:00 +0100
+Subject: [PATCH] =?UTF-8?q?Importes=20en=20formato=20espa=C3=B1ol?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+El resumen de pedidos escribe los importes como 1.234,50 €.
+---
+ pedidos.py      |  8 +++++++-
+ test_pedidos.py | 18 ++++++++++++++++++
+ 2 files changed, 25 insertions(+), 1 deletion(-)
+ create mode 100644 test_pedidos.py
+
+diff --git a/pedidos.py b/pedidos.py
+index 2dc0b0e..1e10ac4 100644
+--- a/pedidos.py
++++ b/pedidos.py
+@@ -12,6 +12,12 @@ def cargar(fichero=FICHERO):
+     return json.loads(Path(fichero).read_text(encoding="utf-8"))
+ 
+ 
++def en_euros(importe):
++    """Escribe un importe como en España: 1234.5 pasa a ser 1.234,50 €."""
++    texto = f"{importe:,.2f}"
++    return texto.replace(",", "_").replace(".", ",").replace("_", ".") + " €"
++
++
+ def total_pedido(pedido):
+     """Importe de los productos más el envío."""
+     importe = total_carrito([(x["cantidad"], x["precio"]) for x in pedido["lineas"]], pedido.get("descuento", 0))
+@@ -20,4 +26,4 @@ def total_pedido(pedido):
+ 
+ if __name__ == "__main__":
+     for pedido in cargar():
+-        print(f"{pedido['id']}  {pedido['destino']:<10} {total_pedido(pedido):>8.2f} €")
++        print(f"{pedido['id']}  {pedido['destino']:<10} {en_euros(total_pedido(pedido)):>12}")
+diff --git a/test_pedidos.py b/test_pedidos.py
+new file mode 100644
+index 0000000..7d6388c
+--- /dev/null
++++ b/test_pedidos.py
+@@ -0,0 +1,18 @@
++import unittest
++
++from pedidos import en_euros
++
++
++class PruebasEnEuros(unittest.TestCase):
++    def test_con_decimales(self):
++        self.assertEqual(en_euros(95.86), "95,86 €")
++
++    def test_con_miles(self):
++        self.assertEqual(en_euros(1234.5), "1.234,50 €")
++
++    def test_cero(self):
++        self.assertEqual(en_euros(0), "0,00 €")
++
++
++if __name__ == "__main__":
++    unittest.main()
