@@ -13,7 +13,8 @@ plugin = Plugin()
 
 
 @plugin.tool
-def tarifa_envio(importe: float, destino: Literal["peninsula", "baleares", "canarias"]):
+def tarifa_envio(importe: float,
+                 destino: Literal["peninsula", "baleares", "canarias", "ceuta"]):
     """Dice cuántos euros cuesta enviar un pedido de la Tienda Brújula, según su importe en euros."""
     orden = ["python3", "-c", PROGRAMA, str(importe), destino]
     salida = subprocess.run(orden, cwd=TIENDA, capture_output=True, text=True)
