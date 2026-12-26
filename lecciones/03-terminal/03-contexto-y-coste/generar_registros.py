@@ -3,7 +3,7 @@ import random
 
 random.seed(7)
 with open("datos/pagos.log", "w", encoding="utf-8") as registro:
-    for numero in range(1001, 1401):
+    for numero in range(1001, 2201):
         metodo = random.choice(["tarjeta", "transferencia", "bizum"])
         importe = random.uniform(8, 180)
         estado = "RECHAZADO" if numero == 1237 else "OK"
